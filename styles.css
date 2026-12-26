@@ -1,17 +1,3 @@
-﻿@font-face {
-  font-family: "Instrument Serif";
-  src: url("assets/instrument-normal.woff2") format("woff2");
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("assets/instrument-italic.woff2") format("woff2");
-  font-style: italic;
-  font-display: swap;
-}
-
 @font-face {
   font-family: "Pinyon Script";
   src: url("assets/pinyon-script.woff2") format("woff2");
@@ -27,539 +13,424 @@
 
 :root {
   color-scheme: light;
-  --canvas: #f4e9df;
-  --ink: #302321;
-  --muted: #66524d;
-  --wine: #70283a;
-  --wine-dark: #501a2b;
-  --rule: #e6cec1;
-  --gold: #e7b494;
-  --display: "Instrument Serif", Georgia, serif;
-  --body: "Cormorant Garamond", Georgia, serif;
-  --top-inset: max(.75rem, env(safe-area-inset-top));
+  --sheet: #fffafa;
+  --blush: #fdeef0;
+  --pink: #f9dfe4;
+  --rose: #f3c6cf;
+  --line: #d79aa8;
+  --ink: #54303b;
+  --gold: #c9a562;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Pinyon Script", "Snell Roundhand", cursive;
+  --quran: "Amiri Quran", "Traditional Arabic", "Noto Naskh Arabic", serif;
+  --settle: cubic-bezier(.6, .02, .2, 1);
 }
 
 * { box-sizing: border-box; }
 
-html { scroll-padding-top: var(--top-inset); }
-
 body {
   margin: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  background: radial-gradient(ellipse at 50% 8%, #fffaf5, transparent 66%), var(--canvas);
+  background: var(--pink);
   color: var(--ink);
-  font: 500 1.125rem/1.5 var(--body);
-}
-
-a { color: inherit; }
-a:focus-visible, section:focus-visible {
-  outline: 2px solid var(--wine);
-  outline-offset: 4px;
-}
-
-.shell {
-  max-width: 73rem;
-  margin-inline: auto;
-  padding-top: var(--top-inset);
-  padding-inline: max(.75rem, env(safe-area-inset-left)) max(.75rem, env(safe-area-inset-right));
-  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-}
-
-.story {
-  display: grid;
-  gap: clamp(.9rem, 3vw, 2.3rem);
-}
-
-.card {
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 1.1rem;
-  background: linear-gradient(#fffbf5eb, #fffbf5eb), url("assets/paper.jpg");
-  box-shadow: 0 1.35rem 3.5rem #4b192612, 0 .18rem .6rem #4b19260a;
-}
-
-.cover-card {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  min-height: calc(100vh - var(--top-inset) - .75rem);
-  min-height: calc(100svh - var(--top-inset) - max(.75rem, env(safe-area-inset-bottom)));
-}
-
-.artwork {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  min-height: clamp(12.5rem, 43svh, 24rem);
-  background:
-    radial-gradient(ellipse at 50% 47%, #823b4c, transparent 64%),
-    radial-gradient(ellipse at 16% 12%, #68293c, #401421);
-}
-
-.artwork::before, .artwork::after {
-  position: absolute;
-  z-index: -1;
-  width: min(67%, 20rem);
-  aspect-ratio: 500 / 363;
-  background: url("assets/botanical.png") left bottom / contain no-repeat;
-  opacity: .57;
-  content: "";
-}
-
-.artwork::before { bottom: -.45rem; left: -.35rem; }
-.artwork::after { top: -.45rem; right: -.35rem; transform: rotate(180deg); }
-
-.cover-glints { position: absolute; inset: 0; pointer-events: none; }
-.cover-glints i {
-  position: absolute;
-  inset: var(--top) auto auto var(--left);
-  width: var(--size);
-  aspect-ratio: 1;
-  background: #f7d6a9;
-  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  opacity: .8;
-}
-.cover-glints i:nth-child(1) { --top: 20%; --left: 24%; --size: .65rem; --delay: .15s; }
-.cover-glints i:nth-child(2) { --top: 56%; --left: 82%; --size: .85rem; --delay: .45s; }
-.cover-glints i:nth-child(3) { --top: 76%; --left: 23%; --size: .45rem; --delay: .3s; }
-
-.arch {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(8.4rem, 48vw, 15rem);
-  aspect-ratio: 4 / 5;
-  border: 1px solid #e7b494a3;
-  border-radius: 50% 50% .28rem .28rem / 42% 42% .28rem .28rem;
-  background: radial-gradient(ellipse, #6d2c40, #4a182ed9);
-  box-shadow: 0 .45rem 1.9rem #3a101d62;
-}
-
-.arch::before {
-  position: absolute;
-  inset: .34rem;
-  border: 1px solid #e7b49459;
-  border-radius: inherit;
-  content: "";
-}
-
-.arch-star {
-  position: absolute;
-  top: -.19rem;
-  width: .46rem;
-  aspect-ratio: 1;
-  background: var(--gold);
-  transform: rotate(45deg);
-}
-
-.crest {
-  width: 86%;
-  aspect-ratio: 510 / 597;
-  background: url("assets/crest.png") center / contain no-repeat;
-}
-
-.sheet {
-  position: relative;
-  isolation: isolate;
-  padding: 2rem clamp(1.15rem, 5.4vw, 3rem);
+  font: 600 1.125rem/1.45 var(--serif);
   text-align: center;
 }
 
-.chapter {
+p, h1, h2, dl, dd, ul, blockquote { margin: 0; padding: 0; }
+h2 { text-wrap: balance; font-weight: 500; font-size: 1.75rem; line-height: 1.2; }
+cite { font-style: normal; font-size: 1rem; }
+.script { font-family: var(--script); font-weight: 400; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+section:focus { outline: none; }
+
+/* One phone-width column: everything inside scales from its width (cqi). */
+.column {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 30rem);
+  margin-inline: auto;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--sheet);
+  box-shadow: 0 0 3rem #c9879733;
+}
+
+/* ---- Card ---- */
+.card {
+  position: relative;
+  display: grid;
+  min-height: max(100vh, 35rem);
+  min-height: max(100svh, 35rem);
+  overflow: hidden;
+  background: var(--sheet);
+}
+
+.frame { position: absolute; inset: 0 -4%; width: 108%; height: 100%; fill: none; stroke: var(--line); }
+.frame path { vector-effect: non-scaling-stroke; stroke-width: 1; }
+.gilt { stroke: var(--gold); }
+
+/* Drawn hanging from the top right; the lower one is the same branch turned round. */
+.spray {
+  position: absolute;
+  width: 56%;
+  aspect-ratio: 520 / 400;
+  background: url("assets/ginkgo-spray.svg") center / 100% 100%;
+}
+.spray.top { top: 0; right: 0; }
+.spray.bottom { bottom: 0; left: 0; rotate: 180deg; }
+
+/* In the flow, so the card grows past the screen on short phones rather than clipping. */
+.card-text {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  min-height: calc(100vh - 1.5rem);
-  min-height: calc(100svh - 1.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  padding: 0;
-}
-
-.chapter-heading {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  min-height: clamp(11.75rem, 25svh, 14rem);
-  padding: clamp(1.6rem, 5svh, 3rem) .85rem;
-  border-bottom: 3px double var(--gold);
-  color: #fff5ec;
-  background: radial-gradient(ellipse at 50% 18%, #843d50, var(--wine-dark) 76%);
-}
-
-.chapter-heading::before, .chapter-heading::after {
-  position: absolute;
-  z-index: -1;
-  width: min(44%, 13rem);
-  aspect-ratio: 500 / 363;
-  opacity: .33;
-  background: url("assets/botanical.png") left bottom / contain no-repeat;
-  content: "";
-}
-
-.chapter-heading::before { bottom: -.55rem; left: -.5rem; }
-.chapter-heading::after { top: -.55rem; right: -.5rem; transform: rotate(180deg); }
-
-@keyframes settle {
-  from { opacity: .55; transform: translateY(.4rem) scale(.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--wine);
-  font: 700 .9375rem/1.4 var(--body);
-  letter-spacing: .135em;
-  text-transform: uppercase;
-}
-
-h3.eyebrow { -webkit-text-stroke: .2px currentColor; }
-
-h1, h2 {
-  margin: 0;
-  color: var(--wine-dark);
-  font-family: var(--display);
-  font-weight: 400;
-  letter-spacing: -.025em;
-}
-
-.cover {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  padding-block: 1.55rem 1.5rem;
-}
-
-.cover::before {
-  position: absolute;
-  z-index: -1;
-  inset: 48% auto auto 50%;
-  width: min(74%, 19rem);
-  aspect-ratio: 1;
-  border: 1px solid #b8764c2d;
-  border-radius: 50%;
-  outline: 1px dotted #b8764c50;
-  outline-offset: .32rem;
-  box-shadow: inset 0 0 0 .3rem #b8764c0b;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  content: "";
-}
-
-.corner-flowers {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-}
-
-.corner-flowers::before, .corner-flowers::after {
-  position: absolute;
-  bottom: -.4rem;
-  width: min(32%, 9rem);
-  aspect-ratio: 500 / 363;
-  background: url("assets/botanical.png") bottom left / contain no-repeat;
-  filter: brightness(.61) saturate(1.35);
-  opacity: .34;
-  content: "";
-}
-
-.corner-flowers::before { left: -.35rem; }
-.corner-flowers::after { right: -.35rem; transform: scaleX(-1); }
-
-.cover h1 {
-  margin-top: .62rem;
-  font-size: clamp(3.65rem, 16vw, 6rem);
-  line-height: .89;
-}
-
-.cover h1 span { display: block; margin-top: .05em; }
-.cover h1 i { color: #9a4757; font-size: .75em; }
-
-.cover-date, .event-date {
-  display: block;
-  font: 600 1.2rem/1.35 var(--body);
-}
-
-.cover-date { margin: .95rem 0 .85rem; color: var(--muted); }
-
-.scroll-cue {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: .45rem;
-  min-height: 2.75rem;
-  padding: .25rem .5rem;
-  color: var(--wine);
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.scroll-cue::after {
-  width: .52rem;
-  height: .52rem;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: translateY(-.15rem) rotate(45deg);
-  content: "";
-}
-
-.arabic {
-  margin: 0 0 .55rem;
-  color: #f6d5bc;
-  font: clamp(1.55rem, 6vw, 2rem)/1.65 "Traditional Arabic", "Noto Naskh Arabic", "Times New Roman", serif;
-}
-
-blockquote {
-  margin: 0 auto;
-  font: clamp(1.65rem, 6.2vw, 2.1rem)/1.16 var(--display);
-}
-
-cite {
-  display: block;
-  margin-top: .4rem;
-  color: #f6d5bc;
-  font: 600 1rem/1.4 var(--body);
-}
-
-.request {
-  max-width: 26rem;
-  margin: 0 auto clamp(1.2rem, 3svh, 1.7rem);
-  color: var(--muted);
-  font: 500 clamp(1.2rem, 4.7vw, 1.4rem)/1.38 var(--body);
-}
-
-#invitation-title {
-  font-family: "Pinyon Script", "Snell Roundhand", cursive;
-  font-size: clamp(2.5rem, 11.5vw, 4.5rem);
-  line-height: 1.1;
-  letter-spacing: normal;
-}
-
-.invitation h2 i {
-  display: flex;
   align-items: center;
   justify-content: center;
-  gap: .55rem;
-  margin: .1em 0;
-  color: #9a4757;
-  font-family: var(--display);
-  font-size: .62em;
+  gap: clamp(.8rem, 2svh, 1.5rem);
+  /* Keeps the first and last lines clear of the narrow ends of the arch. */
+  padding: clamp(6.1rem, 24cqi, 7.1rem) 14% 8rem;
+  font-size: clamp(1.05rem, 4.5cqi, 1.2rem);
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
-.invitation h2 i::before, .invitation h2 i::after {
-  width: min(11%, 3rem);
-  height: 1px;
-  background: #bd8278;
+.bismillah { font: 400 clamp(1.2rem, 5.8cqi, 1.7rem)/1.7 var(--quran); white-space: nowrap; }
+
+.ayat .quran { font-size: clamp(1.1rem, 5cqi, 1.4rem); line-height: 1.85; }
+.ayat p:not(.quran) { margin: .55rem -3% .3rem; color: #7c5561; font-size: clamp(.95rem, 4.1cqi, 1.1rem); line-height: 1.25; }
+.ayat cite { display: block; font-size: .9rem; }
+
+h1 { margin: .2rem -8%; font: 400 clamp(1.7rem, 8.9cqi, 2.6rem)/1.15 var(--script); white-space: nowrap; }
+h1 span { display: block; }
+h1 i { display: block; margin: .25em 0 .1em; font: 500 .52em/1.3 var(--serif); }
+
+/* ---- Envelope over the card ---- */
+.opening { display: none; }
+
+[data-state="sealed"], [data-state="opening"] { overflow: hidden; }
+[data-state="sealed"] .opening, [data-state="opening"] .opening { display: block; }
+[data-state="sealed"] .card-text { visibility: hidden; }
+
+[data-state="opening"] .card { box-shadow: 0 0 1.25rem #b0607038; }
+[data-state="sealed"] :is(.flap, .pocket) { will-change: transform; }
+
+/* The inside of the envelope, seen behind the card until it fills the view. */
+[data-state="sealed"] .column::before, [data-state="opening"] .column::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: max(100vh, 35rem);
+  height: max(100svh, 35rem);
+  background: url("assets/envelope-lining.svg") center top / 5.5rem;
+  box-shadow: inset 0 3rem 4rem -2rem #c9a56230;
   content: "";
 }
 
-.hosts {
-  width: min(100%, 28rem);
-  margin: 1.5rem auto 0;
-}
-
-.hosts ul {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: .5rem;
-  max-width: 23rem;
-  margin: .65rem auto 0;
+.opening {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 35rem;
   padding: 0;
-  color: var(--muted);
-  font: 600 1.125rem/1.3 var(--body);
-  text-align: center;
-  list-style: none;
-}
-
-.chapter-heading .eyebrow, .event-date { color: #f6d5bc; }
-
-.barat h2 {
-  margin-top: .08em;
+  overflow: hidden;
+  border: 0;
+  background: none;
   color: inherit;
-  font-size: clamp(4.25rem, 16vw, 6rem);
-  font-style: italic;
-  line-height: .89;
+  font: inherit;
+  perspective: 90rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
+.opening > *, .opening > span > * { position: absolute; }
+.opening:focus-visible { outline: none; }
+.opening:focus-visible .hint { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-.event-date { margin: .75rem 0 0; }
-
-.chapter-content {
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  padding: clamp(1.25rem, 4svh, 2.5rem) clamp(1.15rem, 5.4vw, 3rem);
-  padding-bottom: max(3.7rem, 7svh);
+.sash {
+  top: 45%;
+  width: 50.2%;
+  height: 11cqi;
+  translate: 0 -50%;
+  border-block: 1px solid #e3a9b6;
+  background: linear-gradient(#fdeaed, #f9d9df 22%, #fdeaed 24%, #f7d2d9 55%, #fbe2e6 58%, #f3c8d1);
 }
+.sash-left { left: 0; }
+.sash-right { right: 0; }
 
-.event-details {
-  display: grid;
-  gap: 1.35rem;
-  width: min(100%, 28rem);
-  margin-inline: auto;
+/* The knot sits at 50% / 34.7% of the drawing. */
+.bow {
+  top: 45%;
+  left: 12%;
+  width: 76%;
+  aspect-ratio: 300 / 180;
+  translate: 0 -34.7%;
+  overflow: visible;
+  stroke: #dc9dac;
+  stroke-width: .8;
+  stroke-linejoin: round;
 }
+.bow .half, .bow .knot { transform-origin: 150px 62px; }
+.crease { fill: none; stroke: #e2a8b5; stroke-width: .7; stroke-linecap: round; }
 
-.barat .chapter-content .eyebrow {
-  width: min(100%, 11rem);
-  margin-inline: auto;
-  padding: .4rem .5rem;
-  border-block: 1px solid #bd8278;
+.ribbon, .pocket, .flap { inset: 0; }
+.pocket { filter: drop-shadow(0 -2px 5px #b0607033); }
+.pocket .paper {
+  inset: 0;
+  background: url("assets/envelope-pocket.svg") center / 100% 100%;
+  clip-path: polygon(0 26.7%, 50% 46.5%, 100% 26.7%, 100% 100%, 0 100%);
 }
-
-.schedule {
-  width: min(100%, 17rem);
-  margin: .45rem auto 0;
-  color: var(--muted);
-  font: 600 1.125rem/1.3 var(--body);
+.flap { transform-origin: 50% 0; filter: drop-shadow(0 3px 6px #b0607040); }
+.flap .paper {
+  inset: 0 0 auto;
+  height: 55.56%;
+  background: url("assets/envelope-flap.svg") center / 100% 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 52%, 50% 90.7%, 0 52%);
 }
+.folds { inset: 0; width: 100%; height: 100%; fill: none; stroke: #dfa3b1; }
+.folds path { vector-effect: non-scaling-stroke; }
 
-.schedule div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 5rem;
-  align-items: baseline;
-  column-gap: 1rem;
-  padding: .43rem 0;
-}
+.seal { top: 49%; left: 50%; width: 29%; translate: -50% -50%; overflow: visible; }
+.shard { visibility: hidden; transform-origin: 60px 130px; }
+[data-state="opening"] { & .shard { visibility: visible; } & .whole { visibility: hidden; } }
+.wax { fill: #dc94a3; }
+.well { fill: #e3a2b0; }
+.ring { fill: none; stroke: #f9e3bb; stroke-dasharray: 0 3.2; stroke-linecap: round; stroke-width: 1.5; }
+#wax-seal text { fill: #fff5f6; font: 400 38px var(--script); text-anchor: middle; }
 
-.schedule div:last-child { padding-bottom: 0; }
-
-.schedule dt { text-align: start; }
-
-.schedule dd {
-  margin: 0;
-  color: var(--wine-dark);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  text-align: end;
+.hint {
+  bottom: max(7%, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50%;
+  padding: .35rem 1.2rem .45rem;
+  border-radius: 2rem;
+  background: var(--sheet);
   white-space: nowrap;
 }
 
-address {
-  margin: .65rem 0 .35rem;
-  color: var(--muted);
-  font: 600 1.125rem/1.4 var(--body);
+@media (prefers-reduced-motion: no-preference) {
+  [data-state="sealed"] .seal { animation: beckon 5s 2.5s infinite; }
+
+  /* Seal cracks, flap lifts, card slides out as the envelope drops, ribbon unties, names appear. */
+  [data-state="opening"] {
+    & .hint { animation: vanish .25s both; }
+    & .shard.left { animation: crack-left .75s both; }
+    & .shard.right { animation: crack-right .75s both; }
+    & .flap { animation: lift 1.05s .4s var(--settle) both; }
+    & .card, & .ribbon { animation: rise 1.35s .95s var(--settle) both; }
+    & .pocket { animation: drop 1.2s 1.2s var(--settle) both; }
+    & .half.left { animation: untie-left .7s 2.35s var(--settle) both; }
+    & .half.right { animation: untie-right .7s 2.35s var(--settle) both; }
+    & .knot { animation: loosen .35s 2.7s both; }
+    & .sash-left { animation: pull-left .8s 2.75s var(--settle) both; }
+    & .sash-right { animation: pull-right .8s 2.75s var(--settle) both; }
+  }
+  [data-state="opening"], [data-state="open"] {
+    & .card-text { animation: vanish 1s 3s reverse both; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-state="opening"] .opening { animation: vanish .5s both; }
 }
 
-address strong {
-  color: var(--wine-dark);
-  font: 700 1.4rem/1.2 var(--body);
+@keyframes vanish { to { opacity: 0; } }
+@keyframes beckon { 0%, 16%, 100% { transform: none; } 5% { transform: scale(1.05) rotate(-2deg); } 10% { transform: scale(1.03) rotate(1.5deg); } }
+@keyframes crack-left {
+  18% { transform: scale(.95); }
+  45% { transform: translate(-3px, 1px) rotate(-5deg); opacity: 1; }
+  to { transform: translate(-26px, 70px) rotate(-24deg); opacity: 0; }
+}
+@keyframes crack-right {
+  18% { transform: scale(.95); }
+  45% { transform: translate(3px, 1px) rotate(5deg); opacity: 1; }
+  to { transform: translate(26px, 78px) rotate(22deg); opacity: 0; }
+}
+@keyframes lift { 75% { opacity: 1; } to { transform: rotateX(112deg); opacity: 0; } }
+@keyframes rise { from { transform: translateY(31%) scale(.88); } }
+@keyframes drop { to { transform: translateY(80%); } }
+@keyframes untie-left { 70% { opacity: 1; } to { transform: translateX(-30px) scale(.12, .45) rotate(20deg); opacity: 0; } }
+@keyframes untie-right { 70% { opacity: 1; } to { transform: translateX(30px) scale(.12, .45) rotate(-20deg); opacity: 0; } }
+@keyframes loosen { to { transform: scale(.3); opacity: 0; } }
+@keyframes pull-left { to { transform: translateX(-105%); } }
+@keyframes pull-right { to { transform: translateX(105%); } }
+
+/* A few leaves shaken loose as the ribbon comes away. */
+.drift {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.drift span {
+  position: absolute;
+  top: -4rem;
+  width: var(--size);
+  aspect-ratio: 190 / 150;
+  background: url("assets/ginkgo-leaf.svg") center / 100% 100%;
+  animation: fall var(--time) var(--wait) linear both;
+}
+@keyframes fall {
+  25% { transform: translate(var(--sway), 28svh) rotate(calc(var(--turn) * .4)); }
+  50% { transform: translate(0, 56svh) rotate(calc(var(--turn) * .5)); }
+  75% { transform: translate(var(--sway), 84svh) rotate(calc(var(--turn) * .9)); }
+  to { transform: translate(0, calc(100svh + 9rem)) rotate(var(--turn)); }
 }
 
-.detail-link {
-  display: inline-flex;
+/* ---- Countdown ---- */
+.countdown {
+  padding: 2.75rem 5%;
+  background: var(--pink);
+}
+.plate {
+  position: relative;
+  margin: 1.25rem auto .9rem;
+  color: var(--ink);
+}
+.plate svg { display: block; width: 100%; fill: var(--sheet); stroke: var(--line); stroke-width: 1.5; }
+.plate .plate-line { fill: none; stroke: var(--gold); stroke-width: .8; }
+.plate dl {
+  position: absolute;
+  inset: 0 10%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   align-items: center;
-  min-height: 2.75rem;
-  color: var(--wine);
-  text-decoration-thickness: .065em;
-  text-underline-offset: .2em;
 }
+.plate div { display: flex; flex-direction: column; }
+.plate dd { font-size: clamp(1.6rem, 8cqi, 2.4rem); line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+.plate dt { font-size: clamp(.875rem, 3.8cqi, 1.05rem); line-height: 1.2; }
+.countdown .script { font-size: 1.9rem; line-height: 1.2; }
+
+/* ---- Scratch to reveal ---- */
+.acceptance { position: relative; display: grid; overflow: hidden; place-items: center; padding: 3.25rem 0; background: var(--blush); }
+.leaf {
+  position: absolute;
+  bottom: 8%;
+  width: 34%;
+  aspect-ratio: 190 / 150;
+  background: url("assets/ginkgo-leaf.svg") center / 100% 100%;
+}
+.leaf.left { left: -3%; rotate: -38deg; }
+.leaf.right { right: -3%; scale: -1 1; rotate: 38deg; }
+.locket {
+  position: relative;
+  width: 54%;
+  aspect-ratio: 4 / 5;
+  border-radius: 50%;
+  outline: 1px solid var(--line);
+  outline-offset: .5rem;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--pink);
+}
+/* Trimmed just inside the scratch cover so no line shows around its edge. */
+.couple { display: block; width: 100%; height: 100%; clip-path: ellipse(49% 49%); }
+#scratch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity .8s;
+}
+#scratch.done { opacity: 0; pointer-events: none; }
+html:not([data-state]) #scratch { display: none; }
+
+/* ---- Details ---- */
+.details { display: grid; gap: 1.5rem; padding: 3.75rem 8%; }
+
+/* A ginkgo stem links one part to the next, with a leaf to alternate sides. */
+.details > div { position: relative; padding-top: 7.25rem; }
+.details > div::before, .details > div::after { position: absolute; left: 50%; content: ""; }
+.details > div::before {
+  top: 0;
+  width: 1px;
+  height: 5.75rem;
+  background: var(--gold);
+  transform-origin: top;
+}
+/* The leaf's stalk ends at 42.6% / 96.7% of its drawing; that point sits on the stem. */
+.details > div::after {
+  --lean: 58deg;
+  top: 1.1rem;
+  width: 3.4rem;
+  aspect-ratio: 190 / 150;
+  margin-left: -1.45rem;
+  background: url("assets/ginkgo-leaf.svg") center / 100% 100%;
+  transform-origin: 42.6% 96.7%;
+  transform: rotate(var(--lean));
+}
+.details > div:nth-child(odd)::after { --lean: -34deg; }
+footer > p:not(.quran) { text-wrap: balance; max-width: 21rem; margin: .8rem auto .4rem; font-size: 1.3rem; line-height: 1.35; }
+.quran { text-wrap: balance; font: 400 clamp(1.6rem, 8cqi, 2.3rem)/2 var(--quran); }
+cite { color: #7c5561; }
+
+.schedule { max-width: 19rem; margin: 1rem auto 0; font-size: 1.2rem; }
+.schedule div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; }
+.schedule dd { white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+
+address { font-style: normal; }
+.place { display: block; margin: .6rem 0 .3rem; font-weight: 700; font-size: clamp(1.45rem, 6.6cqi, 1.8rem); line-height: 1.25; }
 
 .directions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 3rem;
-  margin: .7rem auto 0;
-  padding: .55rem .85rem;
-  border-radius: .6rem;
-  background: var(--wine);
-  color: #fff9f4;
-  font-size: 1.1rem;
-  font-weight: 700;
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: .65rem 1.8rem .75rem;
+  border-radius: 2rem;
+  background: var(--rose);
+  color: inherit;
   text-decoration: none;
+  transition: background-color .2s;
 }
+.directions:hover { background: #edb3bf; }
 
-.contact { margin-top: 1.15rem; }
-
-.contacts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 1.1rem;
-  margin-top: .15rem;
-}
-
+.contacts { display: grid; justify-content: center; margin-top: .3rem; }
 .contacts a {
-  font-family: system-ui, sans-serif;
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
+  padding: .45rem 0;
+  color: inherit;
+  font-size: 1.25rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-decoration-color: var(--line);
+  text-underline-offset: .25em;
 }
 
-.closing {
-  max-width: 30rem;
-  margin: .9rem auto 0;
-  color: var(--wine-dark);
-  font: italic 1.4rem/1.32 var(--display);
+footer {
+  padding: 3rem 8% max(3.5rem, env(safe-area-inset-bottom));
+  background: var(--pink);
 }
 
-@media (width < 50rem) {
-  .chapter-content {
-    align-content: space-evenly;
-    row-gap: clamp(1.25rem, 3.2svh, 2rem);
+/* ---- Scroll ---- */
+/* Base styles above are the finished state, so browsers without view timelines simply show it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .details > div::before {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 38%;
+    }
+    .details > div::after {
+      animation: unfurl ease-out both;
+      animation-timeline: view();
+      animation-range: cover 22% cover 46%;
+    }
+    .leaf {
+      animation: fan ease-out both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 50%;
+    }
+    /* The branches part as the card scrolls away. */
+    [data-state="open"] .spray {
+      animation: part linear both;
+      animation-timeline: view();
+      animation-range: exit -40% exit 60%;
+    }
   }
-  .hosts, .contact, .closing { margin-top: 0; }
-  .event-details { gap: clamp(1.5rem, 3.5svh, 2rem); }
 }
-
-@media (hover: hover) {
-  .scroll-cue:hover { text-decoration: underline; text-underline-offset: .2em; }
-  .detail-link:hover { color: var(--wine-dark); text-decoration-thickness: .12em; }
-  .directions:hover { background: var(--wine-dark); }
-}
-
-@media (max-width: 35.99rem) and (max-height: 43rem) {
-  .artwork { min-height: clamp(10.25rem, 39svh, 15rem); }
-  .arch { width: clamp(7rem, 37vw, 10rem); }
-  .cover { padding-block: 1.25rem 1.45rem; }
-  .cover h1 { font-size: clamp(3.15rem, 14vw, 3.9rem); }
-  .cover-date { margin-block: .75rem .65rem; }
-}
-
-@media (min-width: 36rem) {
-  .shell { padding-inline: max(1.5rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-right)); }
-}
-
-@media (min-width: 50rem) {
-  .shell { padding-bottom: max(3rem, env(safe-area-inset-bottom)); }
-  .cover-card {
-    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
-    grid-template-rows: 1fr;
-    min-height: min(46rem, calc(100svh - var(--top-inset) - 1.5rem));
-  }
-  .artwork { min-height: 34rem; }
-  .artwork::before, .artwork::after { width: 84%; }
-  .arch { width: min(62%, 17rem); }
-  .cover h1 { font-size: clamp(6rem, 9.5vw, 8.35rem); }
-  .cover-date { margin: 1.4rem 0 1.2rem; }
-  .chapter { justify-self: center; width: min(100%, 52rem); min-height: min(44rem, 87svh); }
-  .event-details { width: min(100%, 41rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .directions { width: fit-content; min-width: 10rem; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .arch { animation: settle .56s ease-out both; }
-  .cover-glints i { animation: glint .95s ease-out var(--delay) both; }
-  [data-enter] { transition: opacity .85s ease-out; }
-  [data-enter].awaiting-reveal:not(:focus-within) { opacity: .55; }
-  [data-reveal] { transition: opacity .7s ease-out, transform .75s ease-out; }
-  [data-reveal].awaiting-reveal:not(:focus-within) { opacity: .25; transform: translateY(.65rem); }
-  .chapter-heading.awaiting-reveal:not(:focus-within) { transform: none; }
-  .chapter-heading > div, .invitation h2 i::before, .invitation h2 i::after {
-    transition: transform .85s ease-out .1s;
-  }
-  .chapter-heading.awaiting-reveal > div { transform: translateY(.4rem) scale(.96); }
-  .couple.awaiting-reveal i::before, .couple.awaiting-reveal i::after { transform: scaleX(.2); }
-  .event-details > :nth-child(2) { transition-delay: .1s; }
-  .directions { transition: background-color .2s; }
-}
-
-@keyframes glint {
-  0% { opacity: 0; transform: scale(.45); }
-  60% { opacity: 1; transform: scale(1.25); }
-  100% { opacity: .8; transform: scale(1); }
-}
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes unfurl { from { transform: rotate(0) scale(0); } }
+@keyframes fan { from { transform: translateX(75%) rotate(50deg) scale(.7); } }
+@keyframes part { to { transform: translate(28%, -18%) rotate(9deg); } }
