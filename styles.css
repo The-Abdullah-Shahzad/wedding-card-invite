@@ -14,7 +14,6 @@
 :root {
   color-scheme: light;
   --sheet: #fffafa;
-  --blush: #fdeef0;
   --pink: #f9dfe4;
   --rose: #f3c6cf;
   --line: #d79aa8;
@@ -303,43 +302,6 @@ h1 i { display: block; margin: .25em 0 .1em; font: 500 .52em/1.3 var(--serif); }
 .plate dt { font-size: clamp(.875rem, 3.8cqi, 1.05rem); line-height: 1.2; }
 .countdown .script { font-size: 1.9rem; line-height: 1.2; }
 
-/* ---- Scratch to reveal ---- */
-.acceptance { position: relative; display: grid; overflow: hidden; place-items: center; padding: 3.25rem 0; background: var(--blush); }
-.leaf {
-  position: absolute;
-  bottom: 8%;
-  width: 34%;
-  aspect-ratio: 190 / 150;
-  background: url("assets/ginkgo-leaf.svg") center / 100% 100%;
-}
-.leaf.left { left: -3%; rotate: -38deg; }
-.leaf.right { right: -3%; scale: -1 1; rotate: 38deg; }
-.locket {
-  position: relative;
-  width: 54%;
-  aspect-ratio: 4 / 5;
-  border-radius: 50%;
-  outline: 1px solid var(--line);
-  outline-offset: .5rem;
-  user-select: none;
-  -webkit-user-select: none;
-  background: var(--pink);
-}
-/* Trimmed just inside the scratch cover so no line shows around its edge. */
-.couple { display: block; width: 100%; height: 100%; clip-path: ellipse(49% 49%); }
-#scratch {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  cursor: grab;
-  touch-action: none;
-  transition: opacity .8s;
-}
-#scratch.done { opacity: 0; pointer-events: none; }
-html:not([data-state]) #scratch { display: none; }
-
 /* ---- Details ---- */
 .details { display: grid; gap: 1.5rem; padding: 3.75rem 8%; }
 
@@ -417,11 +379,6 @@ footer {
       animation-timeline: view();
       animation-range: cover 22% cover 46%;
     }
-    .leaf {
-      animation: fan ease-out both;
-      animation-timeline: view();
-      animation-range: entry 40% cover 50%;
-    }
     /* The branches part as the card scrolls away. */
     [data-state="open"] .spray {
       animation: part linear both;
@@ -432,5 +389,4 @@ footer {
 }
 @keyframes grow { from { transform: scaleY(0); } }
 @keyframes unfurl { from { transform: rotate(0) scale(0); } }
-@keyframes fan { from { transform: translateX(75%) rotate(50deg) scale(.7); } }
 @keyframes part { to { transform: translate(28%, -18%) rotate(9deg); } }
