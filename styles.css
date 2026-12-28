@@ -13,380 +13,277 @@
 
 :root {
   color-scheme: light;
-  --sheet: #fffafa;
-  --pink: #f9dfe4;
-  --rose: #f3c6cf;
-  --line: #d79aa8;
-  --ink: #54303b;
-  --gold: #c9a562;
+  --dawn: #f6e6e0;
+  --paper: #fdf8f4;
+  --rose: #f0c4c6;
+  --line: #cf8f97;
+  --ink: #4a2a31;
+  --soft: #6d4850;
   --serif: "Cormorant Garamond", Georgia, serif;
   --script: "Pinyon Script", "Snell Roundhand", cursive;
   --quran: "Amiri Quran", "Traditional Arabic", "Noto Naskh Arabic", serif;
-  --settle: cubic-bezier(.6, .02, .2, 1);
+  --settle: cubic-bezier(.45, .05, .2, 1);
+  /* Each scene fades into mist at its ends, so two pictures never show through each other. */
+  --melt: 3.5rem;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--pink);
+  background: var(--dawn);
   color: var(--ink);
   font: 600 1.125rem/1.45 var(--serif);
   text-align: center;
 }
 
-p, h1, h2, dl, dd, ul, blockquote { margin: 0; padding: 0; }
-h2 { text-wrap: balance; font-weight: 500; font-size: 1.75rem; line-height: 1.2; }
+p, h1, h2, dl, dd, blockquote { margin: 0; padding: 0; }
+h2 { font-weight: 500; font-size: 1.75rem; line-height: 1.2; }
 cite { font-style: normal; font-size: 1rem; }
 .script { font-family: var(--script); font-weight: 400; }
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 section:focus { outline: none; }
 
-/* One phone-width column: everything inside scales from its width (cqi). */
+/* One column as wide as the 9:16 pictures are at full height, so their arches stay whole on
+   larger screens. Everything inside scales from its width (cqi). */
 .column {
   position: relative;
   container-type: inline-size;
-  width: min(100%, 30rem);
+  width: min(100%, 40rem, max(56.25vh, 28rem));
   margin-inline: auto;
   isolation: isolate;
   overflow: clip;
-  background: var(--sheet);
-  box-shadow: 0 0 3rem #c9879733;
+  background: var(--dawn);
+  box-shadow: 0 0 4rem #a8635f33;
 }
 
-/* ---- Card ---- */
-.card {
-  position: relative;
-  display: grid;
-  min-height: max(100vh, 35rem);
-  min-height: max(100svh, 35rem);
-  overflow: hidden;
-  background: var(--sheet);
+/* On wide windows the lake at sunset, out of focus, carries on either side of the column. */
+@media (min-aspect-ratio: 3/5) {
+  body::before {
+    position: fixed;
+    z-index: -1;
+    inset: -4rem;
+    background: url("assets/fountain.webp") 50% 38% / cover;
+    filter: blur(1.5rem);
+    content: "";
+  }
 }
 
-.frame { position: absolute; inset: 0 -4%; width: 108%; height: 100%; fill: none; stroke: var(--line); }
-.frame path { vector-effect: non-scaling-stroke; stroke-width: 1; }
-.gilt { stroke: var(--gold); }
+/* ---- Scenes ---- */
+.scene, .letter { position: relative; }
+.scene { display: grid; min-height: max(100vh, 42rem); min-height: max(100svh, 42rem); }
 
-/* Drawn hanging from the top right; the lower one is the same branch turned round. */
-.spray {
-  position: absolute;
-  width: 56%;
-  aspect-ratio: 520 / 400;
-  background: url("assets/ginkgo-spray.svg") center / 100% 100%;
+.scene + .scene, .letter, .letter + .scene { margin-top: -1.75rem; }
+
+.view { position: absolute; inset: 0; overflow: hidden; }
+.view img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.view {
+  --top: var(--melt);
+  --bottom: var(--melt);
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--top), #000 calc(100% - var(--bottom)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--top), #000 calc(100% - var(--bottom)), transparent);
 }
-.spray.top { top: 0; right: 0; }
-.spray.bottom { bottom: 0; left: 0; rotate: 180deg; }
+.walk .view { --top: 0rem; --bottom: 2rem; }
+.arch .view { --bottom: 0rem; }
 
-/* In the flow, so the card grows past the screen on short phones rather than clipping. */
-.card-text {
+.words {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(.8rem, 2svh, 1.5rem);
-  /* Keeps the first and last lines clear of the narrow ends of the arch. */
-  padding: clamp(6.1rem, 24cqi, 7.1rem) 14% 8rem;
-  font-size: clamp(1.05rem, 4.5cqi, 1.2rem);
-  line-height: 1.3;
   text-wrap: balance;
 }
 
-.bismillah { font: 400 clamp(1.2rem, 5.8cqi, 1.7rem)/1.7 var(--quran); white-space: nowrap; }
+/* The words fill the open sky, centred between the top of the scene and the hills. Their size
+   follows the width, but gives way on short screens so they never reach the couple. */
+.walk { grid-template-rows: 13fr 51fr 36fr; }
+.fountain { grid-template-rows: 5fr 42fr 53fr; }
+.arch { grid-template-rows: 17fr 41fr 42fr; }
+.scene .words { --u: min(1cqi, max(.56svh, .24rem)); grid-row: 2; justify-content: center; padding: 0 11.5%; }
 
-.ayat .quran { font-size: clamp(1.1rem, 5cqi, 1.4rem); line-height: 1.85; }
-.ayat p:not(.quran) { margin: .55rem -3% .3rem; color: #7c5561; font-size: clamp(.95rem, 4.1cqi, 1.1rem); line-height: 1.25; }
-.ayat cite { display: block; font-size: .9rem; }
+.quran { font-family: var(--quran); font-weight: 400; }
+.walk .words { gap: calc(2.2 * var(--u)); }
+.bismillah { font: 400 calc(6.6 * var(--u))/1.7 var(--quran); white-space: nowrap; }
+.ayat .quran { font-size: calc(5.9 * var(--u)); line-height: 1.85; }
+.ayat p:not(.quran) { margin: calc(2.6 * var(--u)) 0 calc(1.6 * var(--u)); font-size: calc(4.9 * var(--u)); line-height: 1.28; }
+.ayat cite { display: block; font-size: calc(4 * var(--u)); }
 
-h1 { margin: .2rem -8%; font: 400 clamp(1.7rem, 8.9cqi, 2.6rem)/1.15 var(--script); white-space: nowrap; }
+.fountain .words { gap: calc(4.2 * var(--u)); padding: 0 6%; }
+.request { max-width: 76cqi; font-size: calc(5.4 * var(--u)); line-height: 1.3; }
+h1 { font: 400 calc(11.3 * var(--u))/1.15 var(--script); white-space: nowrap; }
 h1 span { display: block; }
-h1 i { display: block; margin: .25em 0 .1em; font: 500 .52em/1.3 var(--serif); }
+h1 i { display: block; margin: .2em 0 .05em; font: 500 .46em/1.3 var(--serif); }
+time { font-size: calc(5.9 * var(--u)); }
 
-/* ---- Envelope over the card ---- */
-.opening { display: none; }
+.arch .words { gap: calc(2.2 * var(--u)); }
+.arch .quran { font-size: calc(8 * var(--u)); line-height: 1.9; }
+.arch p:not(.quran) { font-size: calc(5.5 * var(--u)); line-height: 1.3; }
+.arch cite { font-size: calc(4.2 * var(--u)); }
 
-[data-state="sealed"], [data-state="opening"] { overflow: hidden; }
-[data-state="sealed"] .opening, [data-state="opening"] .opening { display: block; }
-[data-state="sealed"] .card-text { visibility: hidden; }
+/* ---- Letter ---- */
+/* The sheet and everything written on it scale together (em), so it is equally full at any width.
+   The photograph is stretched to the text, so the paper always reaches past the last line. */
+.letter { min-height: 244.4cqi; }
+.letter .view img { object-fit: fill; }
+.letter .words { justify-content: space-between; gap: 1.6em; min-height: inherit; padding: 43cqi 12% 33cqi; font-size: max(1rem, 5cqi); line-height: 1.4; }
+.letter h2 { font-size: 1.55em; }
 
-[data-state="opening"] .card { box-shadow: 0 0 1.25rem #b0607038; }
-[data-state="sealed"] :is(.flap, .pocket) { will-change: transform; }
+.countdown dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3em; margin: .8em 0 .4em; }
+.countdown dl[hidden] { display: none; }
+.countdown dl div { display: flex; flex-direction: column; min-width: 3.4em; }
+.countdown dd { font-size: 1.8em; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+.countdown dt { font-size: .85em; line-height: 1.2; }
+.countdown .script { font-size: 1.6em; line-height: 1.2; }
 
-/* The inside of the envelope, seen behind the card until it fills the view. */
-[data-state="sealed"] .column::before, [data-state="opening"] .column::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  height: max(100vh, 35rem);
-  height: max(100svh, 35rem);
-  background: url("assets/envelope-lining.svg") center top / 5.5rem;
-  box-shadow: inset 0 3rem 4rem -2rem #c9a56230;
-  content: "";
-}
-
-.opening {
-  position: absolute;
-  z-index: 1;
-  inset: 0 0 auto;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  min-height: 35rem;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  perspective: 90rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.opening > *, .opening > span > * { position: absolute; }
-.opening:focus-visible { outline: none; }
-.opening:focus-visible .hint { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-.sash {
-  top: 45%;
-  width: 50.2%;
-  height: 11cqi;
-  translate: 0 -50%;
-  border-block: 1px solid #e3a9b6;
-  background: linear-gradient(#fdeaed, #f9d9df 22%, #fdeaed 24%, #f7d2d9 55%, #fbe2e6 58%, #f3c8d1);
-}
-.sash-left { left: 0; }
-.sash-right { right: 0; }
-
-/* The knot sits at 50% / 34.7% of the drawing. */
-.bow {
-  top: 45%;
-  left: 12%;
-  width: 76%;
-  aspect-ratio: 300 / 180;
-  translate: 0 -34.7%;
-  overflow: visible;
-  stroke: #dc9dac;
-  stroke-width: .8;
-  stroke-linejoin: round;
-}
-.bow .half, .bow .knot { transform-origin: 150px 62px; }
-.crease { fill: none; stroke: #e2a8b5; stroke-width: .7; stroke-linecap: round; }
-
-.ribbon, .pocket, .flap { inset: 0; }
-.pocket { filter: drop-shadow(0 -2px 5px #b0607033); }
-.pocket .paper {
-  inset: 0;
-  background: url("assets/envelope-pocket.svg") center / 100% 100%;
-  clip-path: polygon(0 26.7%, 50% 46.5%, 100% 26.7%, 100% 100%, 0 100%);
-}
-.flap { transform-origin: 50% 0; filter: drop-shadow(0 3px 6px #b0607040); }
-.flap .paper {
-  inset: 0 0 auto;
-  height: 55.56%;
-  background: url("assets/envelope-flap.svg") center / 100% 100%;
-  clip-path: polygon(0 0, 100% 0, 100% 52%, 50% 90.7%, 0 52%);
-}
-.folds { inset: 0; width: 100%; height: 100%; fill: none; stroke: #dfa3b1; }
-.folds path { vector-effect: non-scaling-stroke; }
-
-.seal { top: 49%; left: 50%; width: 29%; translate: -50% -50%; overflow: visible; }
-.shard { visibility: hidden; transform-origin: 60px 130px; }
-[data-state="opening"] { & .shard { visibility: visible; } & .whole { visibility: hidden; } }
-.wax { fill: #dc94a3; }
-.well { fill: #e3a2b0; }
-.ring { fill: none; stroke: #f9e3bb; stroke-dasharray: 0 3.2; stroke-linecap: round; stroke-width: 1.5; }
-#wax-seal text { fill: #fff5f6; font: 400 38px var(--script); text-anchor: middle; }
-
-.hint {
-  bottom: max(7%, env(safe-area-inset-bottom));
-  left: 50%;
-  translate: -50%;
-  padding: .35rem 1.2rem .45rem;
-  border-radius: 2rem;
-  background: var(--sheet);
-  white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-state="sealed"] .seal { animation: beckon 5s 2.5s infinite; }
-
-  /* Seal cracks, flap lifts, card slides out as the envelope drops, ribbon unties, names appear. */
-  [data-state="opening"] {
-    & .hint { animation: vanish .25s both; }
-    & .shard.left { animation: crack-left .75s both; }
-    & .shard.right { animation: crack-right .75s both; }
-    & .flap { animation: lift 1.05s .4s var(--settle) both; }
-    & .card, & .ribbon { animation: rise 1.35s .95s var(--settle) both; }
-    & .pocket { animation: drop 1.2s 1.2s var(--settle) both; }
-    & .half.left { animation: untie-left .7s 2.35s var(--settle) both; }
-    & .half.right { animation: untie-right .7s 2.35s var(--settle) both; }
-    & .knot { animation: loosen .35s 2.7s both; }
-    & .sash-left { animation: pull-left .8s 2.75s var(--settle) both; }
-    & .sash-right { animation: pull-right .8s 2.75s var(--settle) both; }
-  }
-  [data-state="opening"], [data-state="open"] {
-    & .card-text { animation: vanish 1s 3s reverse both; }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-state="opening"] .opening { animation: vanish .5s both; }
-}
-
-@keyframes vanish { to { opacity: 0; } }
-@keyframes beckon { 0%, 16%, 100% { transform: none; } 5% { transform: scale(1.05) rotate(-2deg); } 10% { transform: scale(1.03) rotate(1.5deg); } }
-@keyframes crack-left {
-  18% { transform: scale(.95); }
-  45% { transform: translate(-3px, 1px) rotate(-5deg); opacity: 1; }
-  to { transform: translate(-26px, 70px) rotate(-24deg); opacity: 0; }
-}
-@keyframes crack-right {
-  18% { transform: scale(.95); }
-  45% { transform: translate(3px, 1px) rotate(5deg); opacity: 1; }
-  to { transform: translate(26px, 78px) rotate(22deg); opacity: 0; }
-}
-@keyframes lift { 75% { opacity: 1; } to { transform: rotateX(112deg); opacity: 0; } }
-@keyframes rise { from { transform: translateY(31%) scale(.88); } }
-@keyframes drop { to { transform: translateY(80%); } }
-@keyframes untie-left { 70% { opacity: 1; } to { transform: translateX(-30px) scale(.12, .45) rotate(20deg); opacity: 0; } }
-@keyframes untie-right { 70% { opacity: 1; } to { transform: translateX(30px) scale(.12, .45) rotate(-20deg); opacity: 0; } }
-@keyframes loosen { to { transform: scale(.3); opacity: 0; } }
-@keyframes pull-left { to { transform: translateX(-105%); } }
-@keyframes pull-right { to { transform: translateX(105%); } }
-
-/* A few leaves shaken loose as the ribbon comes away. */
-.drift {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 100svh;
-  overflow: hidden;
-  pointer-events: none;
-}
-.drift span {
-  position: absolute;
-  top: -4rem;
-  width: var(--size);
-  aspect-ratio: 190 / 150;
-  background: url("assets/ginkgo-leaf.svg") center / 100% 100%;
-  animation: fall var(--time) var(--wait) linear both;
-}
-@keyframes fall {
-  25% { transform: translate(var(--sway), 28svh) rotate(calc(var(--turn) * .4)); }
-  50% { transform: translate(0, 56svh) rotate(calc(var(--turn) * .5)); }
-  75% { transform: translate(var(--sway), 84svh) rotate(calc(var(--turn) * .9)); }
-  to { transform: translate(0, calc(100svh + 9rem)) rotate(var(--turn)); }
-}
-
-/* ---- Countdown ---- */
-.countdown {
-  padding: 2.75rem 5%;
-  background: var(--pink);
-}
-.plate {
-  position: relative;
-  margin: 1.25rem auto .9rem;
-  color: var(--ink);
-}
-.plate svg { display: block; width: 100%; fill: var(--sheet); stroke: var(--line); stroke-width: 1.5; }
-.plate .plate-line { fill: none; stroke: var(--gold); stroke-width: .8; }
-.plate dl {
-  position: absolute;
-  inset: 0 10%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: center;
-}
-.plate div { display: flex; flex-direction: column; }
-.plate dd { font-size: clamp(1.6rem, 8cqi, 2.4rem); line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
-.plate dt { font-size: clamp(.875rem, 3.8cqi, 1.05rem); line-height: 1.2; }
-.countdown .script { font-size: 1.9rem; line-height: 1.2; }
-
-/* ---- Details ---- */
-.details { display: grid; gap: 1.5rem; padding: 3.75rem 8%; }
-
-/* A ginkgo stem links one part to the next, with a leaf to alternate sides. */
-.details > div { position: relative; padding-top: 7.25rem; }
-.details > div::before, .details > div::after { position: absolute; left: 50%; content: ""; }
-.details > div::before {
-  top: 0;
-  width: 1px;
-  height: 5.75rem;
-  background: var(--gold);
-  transform-origin: top;
-}
-/* The leaf's stalk ends at 42.6% / 96.7% of its drawing; that point sits on the stem. */
-.details > div::after {
-  --lean: 58deg;
-  top: 1.1rem;
-  width: 3.4rem;
-  aspect-ratio: 190 / 150;
-  margin-left: -1.45rem;
-  background: url("assets/ginkgo-leaf.svg") center / 100% 100%;
-  transform-origin: 42.6% 96.7%;
-  transform: rotate(var(--lean));
-}
-.details > div:nth-child(odd)::after { --lean: -34deg; }
-footer > p:not(.quran) { text-wrap: balance; max-width: 21rem; margin: .8rem auto .4rem; font-size: 1.3rem; line-height: 1.35; }
-.quran { text-wrap: balance; font: 400 clamp(1.6rem, 8cqi, 2.3rem)/2 var(--quran); }
-cite { color: #7c5561; }
-
-.schedule { max-width: 19rem; margin: 1rem auto 0; font-size: 1.2rem; }
-.schedule div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; }
+.schedule { width: 13em; margin-top: .4em; font-size: 1.1em; }
+.schedule div { display: flex; justify-content: space-between; gap: 1em; padding: .15em 0; }
 .schedule dd { white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
 
 address { font-style: normal; }
-.place { display: block; margin: .6rem 0 .3rem; font-weight: 700; font-size: clamp(1.45rem, 6.6cqi, 1.8rem); line-height: 1.25; }
+.place { display: block; margin: .3em 0 .1em; font-weight: 700; font-size: 1.35em; line-height: 1.25; }
 
 .directions {
   display: inline-block;
-  margin-top: 1.1rem;
-  padding: .65rem 1.8rem .75rem;
-  border-radius: 2rem;
+  margin-top: .7em;
+  padding: .55em 1.7em .65em;
+  border-radius: 2em;
   background: var(--rose);
   color: inherit;
   text-decoration: none;
   transition: background-color .2s;
 }
-.directions:hover { background: #edb3bf; }
+.directions:hover { background: #e9b1b5; }
 
-.contacts { display: grid; justify-content: center; margin-top: .3rem; }
+.contacts { display: grid; justify-content: center; }
 .contacts a {
-  padding: .45rem 0;
+  padding: .35em 0;
   color: inherit;
-  font-size: 1.25rem;
+  font-size: 1.15em;
   font-variant-numeric: lining-nums tabular-nums;
   text-decoration-color: var(--line);
   text-underline-offset: .25em;
 }
 
-footer {
-  padding: 3rem 8% max(3.5rem, env(safe-area-inset-bottom));
-  background: var(--pink);
+/* ---- Opening ---- */
+.opening { display: none; }
+[data-state="sealed"], [data-state="opening"] { overflow: hidden; }
+[data-state="sealed"] .walk .words { visibility: hidden; }
+
+:is([data-state="sealed"], [data-state="opening"]) .opening {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.opening:focus-visible { outline: none; }
+.opening:focus-visible .hint { outline: 2px solid var(--ink); outline-offset: 3px; }
+.hint {
+  position: absolute;
+  bottom: max(6.5%, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50%;
+  padding: .45rem 1.5rem .55rem;
+  border-radius: 2rem;
+  background: var(--paper);
+  font-size: clamp(1.1rem, 4.6cqi, 1.6rem);
+  white-space: nowrap;
+}
+
+/* The walkway, the doors and the arch in front share one 9:16 frame that covers the view. */
+.walk .view { container-type: size; }
+.picture {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 56.25cqh);
+  aspect-ratio: 9 / 16;
+  translate: -50% -50%;
+  transform-origin: 50% 70%;
+}
+.gate { display: none; position: absolute; inset: 9.4% 7.6% 2.9%; container-type: inline-size; perspective: 260cqw; }
+:is([data-state="sealed"], [data-state="opening"]) .gate { display: block; }
+.door {
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: hidden;
+  background: url("assets/gate.webp") left / 200% 100%;
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+}
+.door.right { inset: 0 0 0 50%; background-position: right; transform-origin: 100% 50%; }
+/* One letter on each half of the gold-rimmed medallion. */
+.door i { position: absolute; top: 48.4%; right: 16%; translate: 0 -50%; color: #9c6f2c; font: 400 26cqw/1 var(--script); }
+.door.right i { right: auto; left: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-state="sealed"] .hint { animation: beckon 3.5s 1.5s infinite; }
+  [data-state="opening"] {
+    & .hint { animation: vanish .4s both; }
+    & .door { animation: swing-left 2.6s .25s cubic-bezier(.5, 0, .25, 1) both; }
+    & .door.right { animation-name: swing-right; }
+    & .picture { animation: arrive 3.6s .25s var(--settle) both; }
+    & .walk .words > *, & .ayat > * { animation: vanish 1.1s calc(1.9s + var(--i, 0) * .3s) reverse both; }
+    & .ayat { --i: 1; }
+    & .ayat > :nth-child(2) { --i: 2; }
+    & .ayat > :nth-child(3) { --i: 3; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-state="opening"] :is(.gate, .hint) { animation: vanish .5s both; }
+}
+
+@keyframes vanish { to { opacity: 0; } }
+@keyframes beckon { 0%, 30%, 100% { transform: none; } 15% { transform: scale(1.05); } }
+/* A step towards the gate as it opens, then back to where the whole arch is in view. */
+@keyframes arrive { 45% { transform: scale(1.09); } }
+@keyframes swing-left { to { transform: rotateY(104deg); filter: brightness(.72); } }
+@keyframes swing-right { to { transform: rotateY(-104deg); filter: brightness(.72); } }
+
+/* Petals shaken loose as the gate opens; they fall behind the words. */
+.drift { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.drift span {
+  position: absolute;
+  top: -4rem;
+  width: var(--size);
+  aspect-ratio: 40 / 34;
+  background: url("assets/petal.svg") center / 100% 100%;
+  filter: blur(var(--blur, 0));
+  animation: fall var(--time) var(--wait) linear both;
+}
+@keyframes fall {
+  25% { transform: translate(var(--sway), 28svh) rotate(calc(var(--turn) * .4)) rotateX(50deg); }
+  50% { transform: translate(0, 56svh) rotate(calc(var(--turn) * .5)) rotateX(-20deg); }
+  75% { transform: translate(var(--sway), 84svh) rotate(calc(var(--turn) * .9)) rotateX(45deg); }
+  to { transform: translate(0, calc(100svh + 9rem)) rotate(var(--turn)); }
 }
 
 /* ---- Scroll ---- */
-/* Base styles above are the finished state, so browsers without view timelines simply show it. */
+/* Walking on: each view drifts slowly closer. Browsers without view timelines keep it still. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .details > div::before {
-      animation: grow linear both;
+    [data-state="open"] .walk .view {
+      animation: closer linear both;
       animation-timeline: view();
-      animation-range: entry 60% cover 38%;
+      animation-range: exit;
     }
-    .details > div::after {
-      animation: unfurl ease-out both;
+    .fountain .view img, .arch .view img {
+      transform-origin: 50% 60%;
+      animation: near linear both;
       animation-timeline: view();
-      animation-range: cover 22% cover 46%;
-    }
-    /* The branches part as the card scrolls away. */
-    [data-state="open"] .spray {
-      animation: part linear both;
-      animation-timeline: view();
-      animation-range: exit -40% exit 60%;
+      animation-range: entry 0% contain 100%;
     }
   }
 }
-@keyframes grow { from { transform: scaleY(0); } }
-@keyframes unfurl { from { transform: rotate(0) scale(0); } }
-@keyframes part { to { transform: translate(28%, -18%) rotate(9deg); } }
+@keyframes closer { to { transform: scale(1.18); } }
+@keyframes near { from { transform: scale(1.12); } }

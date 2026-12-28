@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f9dfe4">
+  <meta name="theme-color" content="#f6e3da">
   <meta name="description" content="You are invited to the Nikkah of Dr. Ushna Arif and Dr. Abdullah Ghafoor on Friday, 8th January 2027.">
   <title>Dr. Ushna &amp; Dr. Abdullah | Nikkah Invitation</title>
   <!-- The preview shown when the link is shared on WhatsApp and elsewhere. -->
@@ -11,82 +11,45 @@
   <meta property="og:title" content="Dr. Ushna Arif &amp; Dr. Abdullah Ghafoor | Nikkah Invitation">
   <meta property="og:description" content="Friday, 8th January 2027, 7:30 pm. Royal Palm Marquee, Faisalabad.">
   <link rel="icon" type="image/svg+xml" href="assets/seal.svg">
-  <link rel="preload" as="image" href="assets/envelope-pocket.svg">
-  <link rel="preload" as="image" href="assets/envelope-flap.svg">
+  <link rel="preload" as="image" href="assets/gate.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/walk-front.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
-  <!-- Seal the envelope before first paint; without JavaScript the invitation simply shows. -->
+  <!-- Close the gate before first paint; without JavaScript the invitation simply shows. -->
   <script>document.documentElement.dataset.state = "sealed";</script>
   <script src="invite.js" defer></script>
 </head>
 <body>
   <div class="column">
     <button class="opening" type="button" aria-label="Open the invitation">
-      <span class="ribbon">
-      <span class="sash sash-left"></span>
-      <span class="sash sash-right"></span>
-      <svg class="bow" viewBox="0 0 300 180" aria-hidden="true">
-        <defs>
-          <linearGradient id="ribbon" x1="0" x2="1"><stop stop-color="#fdeaed"/><stop offset=".55" stop-color="#f9d9df"/><stop offset="1" stop-color="#efbdc8"/></linearGradient>
-          <g id="half-bow">
-            <path fill="url(#ribbon)" d="M147 62C140 92 120 118 92 160L109 156L119 171C135 134 151 102 154 68Z"/>
-            <path class="crease" d="M149 74C142 102 127 130 110 154M144 78C136 98 122 122 104 150"/>
-            <path fill="#eeb8c4" d="M150 60C128 28 84 6 52 13C27 19 20 43 27 66C36 48 56 40 82 41C108 43 132 50 150 60Z"/>
-            <path class="crease" d="M142 52C118 32 86 20 58 24M136 50C110 38 78 30 46 38"/>
-            <path fill="url(#ribbon)" d="M150 60C132 50 108 43 82 41C56 40 36 48 27 66C32 90 62 101 94 90C118 82 138 72 150 60Z"/>
-            <path class="crease" d="M142 60C116 54 86 52 58 60M142 62C118 64 92 68 66 80M140 64C124 72 108 80 90 86"/>
-          </g>
-        </defs>
-        <g class="half left"><use href="#half-bow"/></g>
-        <g class="half right"><use href="#half-bow" transform="matrix(-1 0 0 1 300 0)"/></g>
-        <g class="knot">
-          <path fill="#f9d9df" d="M137 48C144 44 156 44 163 48C168 57 168 68 163 77C156 81 144 81 137 77C132 68 132 57 137 48Z"/>
-          <path class="crease" d="M145 48C142 58 142 68 145 77M153 47C156 57 156 68 152 78"/>
-        </g>
-      </svg>
-      </span>
-      <span class="pocket">
-        <span class="paper"></span>
-        <svg class="folds" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96L46 51.5Q50 48 54 51.5L100 96"/><path d="M0 26.7L50 46.5L100 26.7"/></svg>
-      </span>
-      <span class="flap">
-        <span class="paper"></span>
-        <svg class="folds" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28.9L50 50.4L100 28.9"/></svg>
-        <svg class="seal" viewBox="0 0 120 140" aria-hidden="true">
-          <defs>
-            <g id="wax-seal">
-              <path class="wax" d="M55 6C66 1 77 8 87 13C98 18 104 27 107 39C110 50 117 58 114 71C111 83 115 92 107 104C99 116 90 119 80 128C70 137 60 133 48 134C35 135 27 126 19 117C10 107 11 97 8 85C5 73 3 64 8 52C13 40 12 29 23 20C33 12 43 11 55 6Z"/>
-              <ellipse class="well" cx="60" cy="70" rx="39" ry="49"/>
-              <ellipse class="ring" cx="60" cy="70" rx="34" ry="44"/>
-              <text x="50" y="69">U</text><text x="62" y="96">A</text>
-            </g>
-            <clipPath id="crack-left"><path d="M-20 -20H62L55 20L66 45L52 68L65 92L54 115L60 160H-20Z"/></clipPath>
-            <clipPath id="crack-right"><path d="M140 -20H62L55 20L66 45L52 68L65 92L54 115L60 160H140Z"/></clipPath>
-          </defs>
-          <use class="whole" href="#wax-seal"/>
-          <g class="shard left"><use href="#wax-seal" clip-path="url(#crack-left)"/></g>
-          <g class="shard right"><use href="#wax-seal" clip-path="url(#crack-right)"/></g>
-        </svg>
-      </span>
-      <span class="hint">Tap the seal to open</span>
+      <span class="hint">Tap the gate to open</span>
     </button>
 
     <main>
-      <section class="card" aria-labelledby="names" tabindex="-1">
-        <svg class="frame" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true">
-          <path id="arch" d="M150 40C156 56 166 60 184 62C206 64 212 72 216 88C246 92 262 112 266 160V440C262 488 246 508 216 512C212 528 206 536 184 538C166 540 156 544 150 560C144 544 134 540 116 538C94 536 88 528 84 512C54 508 38 488 34 440V160C38 112 54 92 84 88C88 72 94 64 116 62C134 60 144 56 150 40Z"/>
-          <use href="#arch" class="gilt" transform="translate(150 300) scale(.955 .978) translate(-150 -300)"/>
-        </svg>
-        <span class="spray top"></span><span class="spray bottom"></span>
-        <div class="card-text">
+      <section class="scene walk" aria-label="Bismillah" tabindex="-1">
+        <div class="view" aria-hidden="true">
+          <div class="picture">
+            <img src="assets/walk.webp" alt="">
+            <div class="gate"><span class="door left"><i>U</i></span><span class="door right"><i>A</i></span></div>
+            <!-- The arch again with its opening cut out, so the doors swing behind the stone and roses. -->
+            <img class="front" src="assets/walk-front.webp" alt="">
+          </div>
+        </div>
+        <div class="words">
           <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <blockquote class="ayat">
             <p class="quran" lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
             <p>And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them, and He placed between you love and mercy.</p>
             <cite>Surah Ar-Rum, 30:21</cite>
           </blockquote>
+        </div>
+      </section>
+
+      <section class="scene fountain" aria-labelledby="names">
+        <div class="view" aria-hidden="true"><img src="assets/fountain.webp" alt="" loading="lazy"></div>
+        <div class="words">
           <p class="request">We cordially invite you to celebrate the nikkah ceremony of our beloved daughter</p>
           <h1 id="names"><span>Dr. Ushna Arif</span> <i>with</i> <span>Dr. Abdullah Ghafoor</span></h1>
           <!-- The countdown reads its target from this datetime. -->
@@ -94,48 +57,45 @@
         </div>
       </section>
 
-      <section class="countdown" aria-labelledby="countdown-title">
-        <h2 id="countdown-title">Countdown to the Nikkah</h2>
-        <div class="plate" id="plate">
-          <svg viewBox="0 0 360 116" aria-hidden="true">
-            <path id="plate-shape" d="M36 14H132C146 14 150 4 164 4H196C210 4 214 14 228 14H324C326 26 334 32 346 32C338 42 340 50 354 58C340 66 338 74 346 84C334 84 326 90 324 102H228C214 102 210 112 196 112H164C150 112 146 102 132 102H36C34 90 26 84 14 84C22 74 20 66 6 58C20 50 22 42 14 32C26 32 34 26 36 14Z"/>
-            <use href="#plate-shape" class="plate-line" transform="translate(180 58) scale(.955 .9) translate(-180 -58)"/>
-          </svg>
-          <dl>
+      <section class="letter" aria-label="Invitation details">
+        <div class="view" aria-hidden="true"><img src="assets/letter.webp" alt="" loading="lazy"></div>
+        <div class="words">
+          <div class="countdown">
+            <h2 id="countdown-title">Countdown to the Nikkah</h2>
+            <dl id="plate">
             <div><dd data-unit="days">0</dd><dt>days</dt></div>
             <div><dd data-unit="hours">0</dd><dt>hours</dt></div>
             <div><dd data-unit="minutes">0</dd><dt>minutes</dt></div>
             <div><dd data-unit="seconds">0</dd><dt>seconds</dt></div>
           </dl>
-        </div>
-        <p class="script" id="countdown-note">InshaAllah, see you there</p>
-      </section>
-
-      <section class="details" aria-label="Invitation details">
-        <div>
-          <h2>Schedule</h2>
-          <dl class="schedule">
-            <div><dt>Nikkah</dt><dd>7:30 pm</dd></div>
-            <div><dt>Dinner</dt><dd>8:00 pm</dd></div>
-          </dl>
-        </div>
-
-        <div>
-          <h2>Venue</h2>
-          <address><span class="place">Royal Palm Marquee,<br>Faisalabad</span>Canal Road</address>
-          <a class="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Royal%20Palm%20Marquee%2C%20W%20Canal%20Rd%2C%20Dastageer%20Colony%2C%20Faisalabad" target="_blank" rel="noopener">Get directions</a>
-        </div>
-
-        <div>
-          <h2>Contact</h2>
-          <p class="contacts"><a href="tel:+923006608135">0300 6608135</a><a href="tel:+923000250571">0300 0250571</a><a href="tel:+923023425097">0302 3425097</a></p>
+            <p class="script" id="countdown-note">InshaAllah, see you there</p>
+          </div>
+          <div>
+            <h2>Schedule</h2>
+            <dl class="schedule">
+              <div><dt>Nikkah</dt><dd>7:30 pm</dd></div>
+              <div><dt>Dinner</dt><dd>8:00 pm</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h2>Venue</h2>
+            <address><span class="place">Royal Palm Marquee,<br>Faisalabad</span>Canal Road</address>
+            <a class="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Royal%20Palm%20Marquee%2C%20W%20Canal%20Rd%2C%20Dastageer%20Colony%2C%20Faisalabad" target="_blank" rel="noopener">Get directions</a>
+          </div>
+          <div>
+            <h2>Contact</h2>
+            <p class="contacts"><a href="tel:+923006608135">0300 6608135</a><a href="tel:+923000250571">0300 0250571</a><a href="tel:+923023425097">0302 3425097</a></p>
+          </div>
         </div>
       </section>
 
-      <footer>
-        <p class="quran" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
-        <p>May Allah bless you, send His blessings upon you, and join you both in goodness.</p>
-        <cite>Sunan Abi Dawud 2130</cite>
+      <footer class="scene arch">
+        <div class="view" aria-hidden="true"><img src="assets/arch.webp" alt="" loading="lazy"></div>
+        <div class="words">
+          <p class="quran" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+          <p>May Allah bless you, send His blessings upon you, and join you both in goodness.</p>
+          <cite>Sunan Abi Dawud 2130</cite>
+        </div>
       </footer>
     </main>
   </div>
