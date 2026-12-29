@@ -43,26 +43,3 @@ function scatterPetals() {
   walk.querySelector(".words").before(drift);
   Promise.allSettled(drift.getAnimations({ subtree: true }).map(animation => animation.finished)).then(() => drift.remove());
 }
-
-/* Countdown */
-const target = new Date(document.querySelector("#nikah-time").dateTime).getTime();
-const cells = document.querySelectorAll("[data-unit]");
-const sizes = { days: 86400, hours: 3600, minutes: 60, seconds: 1 };
-
-function tick() {
-  let left = Math.floor((target - Date.now()) / 1000);
-  if (left <= 0) {
-    clearInterval(timer);
-    document.querySelector("#plate").hidden = true;
-    document.querySelector("#countdown-title").textContent = "The day has arrived";
-    document.querySelector("#countdown-note").textContent = "Alhamdulillah";
-    return;
-  }
-  for (const cell of cells) {
-    const size = sizes[cell.dataset.unit];
-    cell.textContent = Math.floor(left / size);
-    left %= size;
-  }
-}
-const timer = setInterval(tick, 1000);
-tick();

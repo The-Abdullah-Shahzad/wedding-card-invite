@@ -40,7 +40,6 @@ body {
 p, h1, h2, dl, dd, blockquote { margin: 0; padding: 0; }
 h2 { font-weight: 500; font-size: 1.75rem; line-height: 1.2; }
 cite { font-style: normal; font-size: 1rem; }
-.script { font-family: var(--script); font-weight: 400; }
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 section:focus { outline: none; }
@@ -124,17 +123,10 @@ time { font-size: calc(5.9 * var(--u)); }
 /* ---- Letter ---- */
 /* The sheet and everything written on it scale together (em), so it is equally full at any width.
    The photograph is stretched to the text, so the paper always reaches past the last line. */
-.letter { min-height: 244.4cqi; }
+.letter { min-height: 220cqi; }
 .letter .view img { object-fit: fill; }
 .letter .words { justify-content: space-between; gap: 1.6em; min-height: inherit; padding: 43cqi 12% 33cqi; font-size: max(1rem, 5cqi); line-height: 1.4; }
 .letter h2 { font-size: 1.55em; }
-
-.countdown dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3em; margin: .8em 0 .4em; }
-.countdown dl[hidden] { display: none; }
-.countdown dl div { display: flex; flex-direction: column; min-width: 3.4em; }
-.countdown dd { font-size: 1.8em; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
-.countdown dt { font-size: .85em; line-height: 1.2; }
-.countdown .script { font-size: 1.6em; line-height: 1.2; }
 
 .schedule { width: 13em; margin-top: .4em; font-size: 1.1em; }
 .schedule div { display: flex; justify-content: space-between; gap: 1em; padding: .15em 0; }
